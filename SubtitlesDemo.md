@@ -19,6 +19,22 @@ nc 127.0.0.1 5570
 Y
 ```
 It should reply with "VBIT620 Text Generator v2.4.10" if it is working.
-No do an ifconfig command to find out what the IP address of the Raspberry Pi is.
+Now do an ifconfig command to find out what the IP address of the Raspberry Pi is.
+
+# Installing the subtitle client
+Go to https://processing.org/download/ and install Processing3 on your PC.
+
+Get the code for newfor-subtitles. I recommend cloning it into a suitable folder.
+You'll end up with a "newfor-subtitles" folder. You need to rename this to "newfor" because that is how Java works.
+
+Next you have to edit newfor.xml. The IP address of your Raspberry Pi is needed now. Change the value in <piaddress> to that IP address.
+```
+<newfor>
+	<piaddress>127.0.0.1</piaddress>
+	<piport>5570</piport>
+	<filename>/home/peterk/dev/newfor/kat.srt</filename>
+</newfor>
+```
+Now run the newfor sketch from Processing3 and it should work.
 
 
